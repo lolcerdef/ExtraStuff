@@ -468,8 +468,8 @@ match_indent = true
 [[patches]]
 [patches.pattern]
 target = "states/Results.lua"
-pattern = '''self.zoomIn = 1'''
-position = "before"
+pattern = '''dpf.saveJson("savedata/playedlevels.json", self.playedLevelsJson)'''
+position = "after"
 payload = '''
 end
 '''

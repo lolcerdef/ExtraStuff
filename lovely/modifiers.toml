@@ -202,7 +202,7 @@ match_indent = true
 [patches.pattern]
 target = "states/Game.lua"
 pattern = '''
-cs.maxCombo = self.maxCombo
+cs.maxCombo = playerScore.maxCombo
 '''
 position = "after"
 payload = '''
@@ -281,7 +281,7 @@ color()
 love.graphics.polygon('fill',trapezoid)
 color(1)
 love.graphics.polygon('line',trapezoid)
-love.graphics.print(str, 600 - textWidth - 5, project.res.y - 18 + (35 * self.zoomIn))
+rtf.print(str, 600 - textWidth - 5, project.res.y - 18 + (35 * self.zoomIn))
 '''
 position = "at"
 payload = '''
@@ -308,7 +308,7 @@ else
 	love.graphics.polygon('fill',trapezoid)
 	color(1)
 	love.graphics.polygon('line',trapezoid)
-	love.graphics.print(str, 600 - textWidth - 5, project.res.y - 18 + (35 * self.zoomIn))
+	rtf.print(str, 600 - textWidth - 5, project.res.y - 18 + (35 * self.zoomIn))
 end
 '''
 match_indent = true
