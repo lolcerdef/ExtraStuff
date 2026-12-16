@@ -281,13 +281,24 @@ end
 function imguiextra.LabeledSeparator(label, size)
 	local s = size or 1
 	local lineY = imgui.GetCursorPosY()
-	imgui.SetWindowFontScale(s)
+	-- SetWindowFontScale was removed in newer Dear ImGui (dynamic fonts); push a scaled size instead
+	local pushedFont = false
+	if imgui.SetWindowFontScale then
+		imgui.SetWindowFontScale(s)
+	else
+		imgui.PushFont(nil, imgui.GetStyle().FontSizeBase * s)
+		pushedFont = true
+	end
 	local lineHeight = imgui.GetTextLineHeight()
 	imgui.Text(label)
 	imgui.SameLine()
 	imgui.SetCursorPosY(lineY + lineHeight/2)
 	imgui.Separator()
-	imgui.SetWindowFontScale(1)
+	if pushedFont then
+		imgui.PopFont()
+	else
+		imgui.SetWindowFontScale(1)
+	end
 end
 
 function imguiextra.PositionEditor(id, x, y, r, edit, offx, offy)

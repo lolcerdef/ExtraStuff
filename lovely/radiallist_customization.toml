@@ -559,14 +559,14 @@ target = "obj/RadialList.lua"
 pattern = '''
 love.graphics.rectangle("fill",textX-2,textY-2,v.width+4,fonts.digitalDisco:getHeight()+2,4)
 color(self.selection == i and 0 or 1)
-love.graphics.print(v.text,textX,textY)
+rtf:drawRich(v.text,textX,textY)
 '''
 position = "at"
 payload = '''
 if not self.hideLabels then
 	love.graphics.rectangle("fill",textX-2,textY-2,v.width+4,fonts.digitalDisco:getHeight()+2,4)
 	color(self.selection == i and 0 or 1)
-	love.graphics.print(v.text,textX,textY)
+	rtf:drawRich(v.text,textX,textY)
 end
 '''
 match_indent = true
