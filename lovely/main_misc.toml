@@ -110,6 +110,11 @@ table.insert(exstuff.fishBookData, 1,{
 	big = 'book_front',
 	vo = 'book'
 })
+table.insert(exstuff.fishBookData, 1,{
+	small = 'book',
+	big = 'book_front',
+	vo = 'book'
+})
 for exkey, exmod in ipairs(mods) do
 	if exmod.enabled then
 		if love.filesystem.getInfo(exmod.path .. '/exstuffBookInfo.json') then
