@@ -110,7 +110,7 @@ table.insert(exstuff.fishBookData, 1,{
 	big = 'book_front',
 	vo = 'book'
 })
-for exkey, exmod in pairs(mods) do
+for exkey, exmod in ipairs(mods) do
 	if exmod.enabled then
 		if love.filesystem.getInfo(exmod.path .. '/exstuffBookInfo.json') then
 			local ok, data = pcall(json.decode, love.filesystem.read(exmod.path .. '/exstuffBookInfo.json'))
@@ -135,7 +135,7 @@ table.sort(exstuff.fishBookData, function(a, b)
     if b.vo == 'book' and a.vo ~= 'book' then
         return false
     end
-    
+
     return string.lower(a.vo) < string.lower(b.vo)
 end)
 
