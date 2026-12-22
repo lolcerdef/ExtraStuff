@@ -438,7 +438,11 @@ else
 end
 
 if extrasavedata.splashText then
-	self.splashtext = loc.get("extrastuffsplashtext_" .. math.random(0,loc.get("extrastuffsplashtext_num")))
+	local numberOfSplashes = loc.get("extrastuffsplashtext_num")
+	if type(numberOfSplashes) ~= 'number' then
+		numberOfSplashes = 2
+	end
+	self.splashtext = loc.get("extrastuffsplashtext_" .. math.random(0,numberOfSplashes))
 	--self.splashtext = loc.get("extrastuffsplashtext_122")
 end
 '''

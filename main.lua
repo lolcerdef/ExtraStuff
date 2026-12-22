@@ -4,7 +4,7 @@ end]] --im not ficing this shite bruh
 -- i might me ficing this shite bruh
 local path = mods.ExtraStuff.path
 local rpath = string.gsub(mods.ExtraStuff.path, '/', '.')
-
+print('VERSION HERE:', love.getVersion())
 tags = require(rpath .. ".lib.tagSystem")
 imguiextra = require(rpath .. ".lib.imguiextra")
 
