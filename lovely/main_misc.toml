@@ -110,12 +110,16 @@ table.insert(exstuff.fishBookData, 1,{
 	big = 'book_front',
 	vo = 'book'
 })
-table.insert(exstuff.fishBookData, 1,{
-	small = 'book',
-	big = 'book_front',
-	vo = 'book'
-})
-for exkey, exmod in ipairs(mods) do
+if mods.openocean and mods.openocean.enabled then
+	table.insert(exstuff.fishBookData, {
+		small = "dash_book",
+		big = "openocean_book_front",
+		vo = "dash_book",
+		mod = "openocean"
+	})
+end
+
+for exkey, exmod in pairs(mods) do
 	if exmod.enabled then
 		if love.filesystem.getInfo(exmod.path .. '/exstuffBookInfo.json') then
 			local ok, data = pcall(json.decode, love.filesystem.read(exmod.path .. '/exstuffBookInfo.json'))

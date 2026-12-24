@@ -4,17 +4,12 @@ dump_lua = true
 priority = -1
 
 [[patches]]
-[patches.pattern]
+[patches.regex]
 target = "levelformat/events/Gameplay/play.lua"
-pattern = '''
-cs.timingInfo.initial = {bpm = event.bpm, timeOffsetSeconds = event.offset, beatOffset = event.time}
-if not love.filesystem.getInfo(cLevel..event.file) then
-	cs:playbackError('Song file "' .. cLevel..event.file .. '" does not exist. Please ensure you typed the name correctly, and that it is in the right location.')
-	return true
-end
-'''
+pattern = '''if not love\.filesystem\.(?:exists|getInfo)\(cLevel\.\.event\.file\) then\s*cs:playbackError\([^\n]*\)\s*return true\s*end'''
 position = "after"
 payload = '''
+
 local validEntries = {}
 local entryList = {} -- {{ name = "...", index = N }}
 
@@ -50,7 +45,6 @@ if extrasavedata.randomSongs then
 	event = helpers.copy(validEntries[math.random(1, #validEntries)])
 end
 '''
-match_indent = true
 
 [[patches]]
 [patches.pattern]
@@ -63,7 +57,7 @@ payload = '''
 if extrasavedata.randomSongs then
 	if not love.filesystem.getInfo(cLevel.."randomSongs.json") then
 		if imgui.Button("Generate RanSongJSON") then
-			dpf.loadJson(cLevel.."randomSongs.json", {{bpm=event.bpm, timeOffsetSeconds=event.offset or 0, file="template.ogg"}})
+			dpf.loadJson(cLevel.."randomSongs.json", {{bpm=event.bpm, offset=event.offset or 0, file="template.ogg"}})
 			love.system.openURL("file://" .. love.filesystem.getRealDirectory(cLevel) .. '/' .. cLevel .. "randomSongs.json")
 		end
 		if imgui.IsItemHovered() then

@@ -114,8 +114,9 @@ if config then
             end
         end
         imgui.EndCombo()
-    end
-
+    end 
+	
+	--[[
 	if not config.allowedEases then
 		config.allowedEases = {}
 	end
@@ -126,8 +127,8 @@ if config then
 		{
 			inputWidth = 200, addText = " + ", removeText = " - "
 		}
-	)
-
+	)]]
+	
 	imguiextra.LabeledSeparator("Fishing", 1)
 
 	if mods["betterFishing"] and mods["betterFishing"].enabled then

@@ -438,7 +438,11 @@ else
 end
 
 if extrasavedata.splashText then
-	self.splashtext = loc.get("extrastuffsplashtext_" .. math.random(0,loc.get("extrastuffsplashtext_num")))
+	local numberOfSplashes = loc.get("extrastuffsplashtext_num")
+	if type(numberOfSplashes) ~= 'number' then
+		numberOfSplashes = 2
+	end
+	self.splashtext = loc.get("extrastuffsplashtext_" .. math.random(0,numberOfSplashes))
 	--self.splashtext = loc.get("extrastuffsplashtext_122")
 end
 '''
@@ -511,11 +515,20 @@ payload = '''
 if self.splashtext then
 	local text = self.splashtext
 	local font = fonts.main
+	local sizeMult = 1
+	local langUseDDFont = {
+		zh_cn = true,
+		zh_hant = true,
+	}
+	if langUseDDFont[savedata.options.language] then
+		font = fonts.digitalDisco
+		sizeMult = 0.75
+	end
 
 	local baseWidth = font:getWidth("FUCKJUMPBEATS") --this is just default text width ok
 	local textWidth = font:getWidth(text)
 
-	local size = self.logoZoom + (baseWidth / textWidth)
+	local size = (self.logoZoom + (baseWidth / textWidth)) * sizeMult
 
 	local r = -15
 	local x = sprites.title.logo:getWidth()/3
@@ -638,26 +651,18 @@ payload = '''
 '''
 match_indent = true
 
+# Custom menu palette on the Atom Map background.
+# A regex with two alternatives so it works with and without Themeable:
+#   1. vanilla: the end of the game's default-palette drawWithPalette call
+#   2. Themeable (which removes that call): the end of its bgCanv:renderTo
 [[patches]]
-[patches.pattern]
+[patches.regex]
 target = "states/AtomMap.lua"
-pattern = '''
-		shuv.drawWithPalette(function()
-			love.graphics.draw(self.bgCanv)
-		end, {
-			[0] = { r = 255, g = 255, b = 255 },
-			[1] = { r = 0, g = 0, b = 0 },
-			[2] = { r = 205, g = 205, b = 205 },
-			[3] = { r = 255, g = 52, b = 50 },
-			[4] = { r = 224, g = 227, b = 0 },
-			[5] = { r = 44, g = 255, b = 57 },
-			[6] = { r = 0, g = 222, b = 229 },
-			[7] = { r = 63, g = 38, b = 255 },
-		})
-'''
+pattern = '''(?:love\.graphics\.draw\(self\.bgCanv\)\s*end,\s*\{[^()]*?\[7\]\s*=\s*\{\s*r\s*=\s*63,\s*g\s*=\s*38,\s*b\s*=\s*255\s*\},?\s*\}\s*\)|\{\s*r\s*=\s*63,\s*g\s*=\s*38,\s*b\s*=\s*255\s*\}\)\s*end\))'''
 position = "after"
 payload = '''
-	if extrasavedata.moreMMenuCustomization.enabled then
+
+if extrasavedata.moreMMenuCustomization.enabled then
 	local palette = extrasavedata.moreMMenuCustomization.palette
 	local pal = {}
 	for i = 0, 7 do
@@ -668,12 +673,21 @@ payload = '''
 			b = palette[key].b
 		}
 	end
+	if self.canv3 then
+		-- Themeable: canv3 holds the uncoloured background, recolour bgCanv from it
+		self.bgCanv:renderTo(function()
+			love.graphics.clear()
+			shuv.drawWithPalette(function()
+				love.graphics.draw(self.canv3)
+			end, pal)
+		end)
+	else
 		shuv.drawWithPalette(function()
 			love.graphics.draw(self.bgCanv)
 		end, pal)
 	end
+end
 '''
-match_indent = true
 
 [[patches]]
 [patches.pattern]
