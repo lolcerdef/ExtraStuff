@@ -144,7 +144,7 @@ table.sort(exstuff.fishBookData, function(a, b)
     if b.vo == 'book' and a.vo ~= 'book' then
         return false
     end
-    
+
     return string.lower(a.vo) < string.lower(b.vo)
 end)
 

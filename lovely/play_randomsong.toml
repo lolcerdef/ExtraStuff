@@ -3,8 +3,6 @@ version = "1.1.1"
 dump_lua = true
 priority = -1
 
-# Anchored on the missing-file check only: Audio Offset rewrites the
-# timingInfo line above it, and games use either exists or getInfo.
 [[patches]]
 [patches.regex]
 target = "levelformat/events/Gameplay/play.lua"
