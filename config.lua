@@ -116,6 +116,7 @@ if config then
         imgui.EndCombo()
     end 
 	
+	--[[
 	if not config.allowedEases then
 		config.allowedEases = {}
 	end
@@ -126,7 +127,7 @@ if config then
 		{
 			inputWidth = 200, addText = " + ", removeText = " - "
 		}
-	)
+	)]]
 	
 	imguiextra.LabeledSeparator("Fishing", 1)
 	
