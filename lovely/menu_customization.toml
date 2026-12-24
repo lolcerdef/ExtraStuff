@@ -651,10 +651,7 @@ payload = '''
 '''
 match_indent = true
 
-# Custom menu palette on the Atom Map background.
-# A regex with two alternatives so it works with and without Themeable:
-#   1. vanilla: the end of the game's default-palette drawWithPalette call
-#   2. Themeable (which removes that call): the end of its bgCanv:renderTo
+# themeable compat
 [[patches]]
 [patches.regex]
 target = "states/AtomMap.lua"

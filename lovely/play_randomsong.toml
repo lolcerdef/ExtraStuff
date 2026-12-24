@@ -3,13 +3,11 @@ version = "1.1.1"
 dump_lua = true
 priority = -1
 
-# Anchored on the missing-file check only: Audio Offset rewrites the
-# timingInfo line above it, and games use either exists or getInfo.
 [[patches]]
 [patches.regex]
 target = "levelformat/events/Gameplay/play.lua"
-pattern = '''if not love\.filesystem\.(?:exists|getInfo)\(cLevel\.\.event\.file\) then\s*cs:playbackError\([^\n]*\)\s*return true\s*end'''
-position = "after"
+pattern = '''if cs.preloadSoundData and cs.preloadSoundData['path'] == event.file then'''
+position = "before"
 payload = '''
 
 local validEntries = {}
